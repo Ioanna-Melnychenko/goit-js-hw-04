@@ -1,14 +1,17 @@
 //Розрахунок калорій
 function calcAverageCalories(days){
  const caloriesArray=[];
- for(const calory of days){
-    caloriesArray.push(calory.calories);
+ for(const day of days){
+    caloriesArray.push(day.calories);
+ };
+ if(days.length===0){
+  return 0;
  };
  let sumCal=0;
  for(const elem of caloriesArray){
     sumCal+=elem;
  };
- return sumCal/7;
+ return sumCal/days.length;
 };
 console.log(
   calcAverageCalories([
